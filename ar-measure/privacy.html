@@ -12,7 +12,7 @@
   <header>
     <p class="brand">AR Measure · Orbitar Labs</p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: 27 November 2026 · Replaces the version of 24 November 2026</p>
+    <p class="meta">Effective date: 19 December 2026 · Replaces the version of 27 November 2026</p>
   </header>
 
   <p>This Privacy Policy explains how Orbitar Labs ("we", "us", "our"), the developer of the
@@ -20,8 +20,9 @@
     (the "App"), handles information when you use the App. Orbitar Labs decides how and why the information
     described here is used, so it is the "data controller" (GDPR), the "business" (California law) and the "data
     fiduciary" (India's DPDP Act) for it. We built the App so that your measurements and photos stay on your
-    device. The only information that leaves your device automatically is technical crash and diagnostic data,
-    which helps us fix bugs. If you choose to email us, we also receive that email.</p>
+    device. The only information that can leave your device automatically is technical crash and diagnostic data,
+    which helps us fix bugs, and only if you agree to send it. If you choose to email us, we also receive that
+    email.</p>
 
   <div class="card">
     <p><strong>In short</strong></p>
@@ -29,7 +30,7 @@
       <li>The App is free. It has no ads, no in-app purchases and no user accounts, and it does not ask for your name, email address, contacts or location.</li>
       <li>The camera is used only to measure in augmented reality. The live camera image is processed on your device. We never upload or record it.</li>
       <li>Photos you capture, your saved measurements and your settings are stored only on your device.</li>
-      <li>Crash and diagnostic reports, tied to random installation IDs and not to your name, are sent to Firebase Crashlytics, a Google service that processes them for us.</li>
+      <li>If you agree, crash and diagnostic reports, tied to random installation IDs and not to your name, are sent to Firebase Crashlytics, a Google service that processes them for us. The App asks first, and you can change your answer at any time in Settings.</li>
       <li>If you use Send feedback or write to us, we receive your email and use it only to help you.</li>
       <li>We do not sell or share your data or use it for advertising. The App does not use the advertising ID.</li>
     </ul>
@@ -82,7 +83,11 @@
 
   <h2>2. Information collected automatically: crash and diagnostic reports</h2>
   <p>To find and fix problems, the versions of the App we publish on Google Play use
-    <strong>Firebase Crashlytics</strong>, a service provided by Google LLC. Crashlytics and the Firebase
+    <strong>Firebase Crashlytics</strong>, a service provided by Google LLC, <strong>if you agree</strong>. The App
+    asks before it sends anything: on the last welcome page there is a "Send crash reports" box that starts unticked,
+    and if you have not answered there, the App asks once on its Home screen. Until you agree, no crash report is
+    sent. You can turn crash reports on or off at any time in Settings → Send crash reports; when you turn them off,
+    any report still waiting on your device is deleted. When you have agreed, Crashlytics and the Firebase
     components it depends on (Firebase installations and Firebase sessions) send us:</p>
   <ul>
     <li>crash details and stack traces (the technical state of the App when it failed), including a short
@@ -102,9 +107,8 @@
   <p>Crash reports do not contain your photos, measurements, camera images or feedback emails. We use this data only
     to diagnose and fix problems and to improve the App's stability. It is sent over encrypted connections (HTTPS).
     According to Google, Crashlytics keeps crash stack traces and the identifiers attached to them for 90 days
-    before it starts removing them. The current version of the App does not have a switch to turn crash reporting
-    off; if you do not want this data sent, please do not use the App, and you can ask us to delete reports already
-    sent (section 7). You can read more in
+    before it starts removing them. Version 1.0.0 of the App sent crash reports without asking; you can ask us to
+    delete reports already sent (section 7). You can read more in
     <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a>
     and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
 
@@ -128,8 +132,11 @@
   <h2>5. How we use and share information, and our legal basis</h2>
   <p>We use crash and diagnostic data only to keep the App working, to find and fix faults and to improve its
     stability. We use emails you send us only to handle your request and reply to you. Where the GDPR or UK GDPR
-    applies, we rely on our legitimate interest in providing a stable and secure App and in supporting its users
-    (Article 6(1)(f)); you can object to this at any time (see section 9). You decide whether to email us and what
+    applies, we rely on your consent for crash and diagnostic data (Article 6(1)(a)), which you can withdraw at any
+    time in Settings without affecting reports sent before, and on our legitimate interest in supporting the App's
+    users for emails you send us (Article 6(1)(f)), which you can object to at any time (see section 9). Under
+    India's DPDP Act, crash and diagnostic data is processed on the basis of your consent, given and withdrawn in
+    the same way. You decide whether to email us and what
     the email contains. Camera processing and the photos you save happen on your device at your request.</p>
   <p>We do not sell personal information, we do not share it for cross-context behavioural advertising, and we do
     not give it to third parties for their own marketing. The information described above is disclosed only to,
@@ -210,6 +217,10 @@
   <p>We may update this Privacy Policy from time to time, for example if we add new features. We will post the new
     version on this page and change the effective date above. If a change is significant, we will also let you
     know in the App or in its store listing.</p>
+  <p><strong>Changes in the 19 December 2026 version:</strong> the App now asks before it sends crash reports
+    (a box on the last welcome page that starts unticked, or a one-time question on Home) and has a switch for them
+    in Settings; turning it off deletes reports still waiting on the device. Crash and diagnostic data is now
+    processed on the basis of your consent. What a crash report contains did not change.</p>
   <p><strong>Changes in the 27 November 2026 version:</strong> we gave the App's new package name
     (<code>orbitarlabs.measure.app</code>), added "Feedback emails" (section 1) for the new Settings → Send
     feedback option with its retention and deletion, listed the Firebase session ID, said that the App has no ads,
