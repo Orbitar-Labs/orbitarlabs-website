@@ -20,17 +20,20 @@
     <strong>Logleaf</strong> app for Android on Google Play, package name <code>app.logleaf.bloodpressure</code>
     (the "App"), handles information when you use the App. On your phone the App is shown as
     <strong>Blood Pressure Log</strong>, or the same name in your language. Logleaf is a private diary for blood pressure, pulse and
-    blood sugar readings that you take with your own devices and type in yourself. We built it so that everything you
-    record stays on your phone: the App has no account, no ads, no analytics and no connection to the internet, and
-    we never receive what you enter in it.</p>
+    blood sugar readings that you take with your own devices and type in yourself. We built it so that we never
+    receive what you enter in it. The App has no account and no ads. The only information it sends us is technical crash
+    and diagnostic data, described in section 3.</p>
 
   <div class="card">
     <p><strong>In short</strong></p>
     <ul>
       <li>Your blood pressure, pulse and blood sugar readings, their dates and times, meal context, notes and
         reminder times are stored <strong>only on your device</strong>. We cannot see them.</li>
-      <li>The App does not ask for internet access, so it cannot send your data anywhere. It has no account, no
-        ads, no analytics, no crash-reporting service and no server of ours.</li>
+      <li>The App sends <strong>technical crash and diagnostic reports</strong> to Firebase Crashlytics, a Google
+        service that processes them for us, so that we can find and fix faults. This is part of the App for every user
+        and cannot be turned off in the App. The reports never contain your readings, notes, tags or reminder times
+        (section 3).</li>
+      <li>It has no account, no ads and no analytics service.</li>
       <li>If you use Android's backup, your phone can copy the App's data to <strong>your own Google account</strong>.
         You can turn this off (section 4).</li>
       <li>A spreadsheet export leaves the App only when you share it yourself.</li>
@@ -54,14 +57,14 @@
   </ul>
   <p>All of this is kept in a database and a settings file in the App's private storage on your device, which other
     apps cannot read. The App works out each reading's colour range, your averages and your charts on the device.
-    Nothing you enter is sent to us or to anyone else by the App. The App does not ask for your name, email address,
+    The App never sends what you enter to us or to anyone else. The App does not ask for your name, email address,
     phone number, contacts, location, photos, camera, microphone or sensors, and it does not connect to Health
     Connect, a blood pressure cuff, a glucose meter or any other device.</p>
 
   <h2>2. Your health information is sensitive</h2>
   <p>Blood pressure and blood sugar readings are health information. Many laws treat it as a special or sensitive
     category of personal data, for example the GDPR and UK GDPR (Article 9), California's CPRA and Washington's My
-    Health My Data Act. That is the reason Logleaf keeps it on your device and has no internet access: we do not
+    Health My Data Act. That is the reason Logleaf keeps it on your device and leaves it out of crash reports: we do not
     collect, receive, store, sell or share your health information, and we do not use it for advertising or any other
     purpose of ours.</p>
   <p>Because the data is on your phone, its safety also depends on your phone. We recommend that you:</p>
@@ -75,15 +78,42 @@
       protection.</li>
   </ul>
 
-  <h2>3. No network access, no account, no ads, no analytics</h2>
-  <p>The App does not request Android's internet permission, so it is technically unable to open a connection to
-    the internet. It contains no advertising, analytics, tracking or crash-reporting software, and there is no
-    Orbitar Labs server for it to talk to. You do not need an account and cannot create one. The App does not
-    contain in-app purchases.</p>
-  <p><strong>Crash statistics.</strong> If you have chosen in your Android settings to share usage and diagnostics
-    data with Google, Google may give developers, including us, crash and performance statistics for their apps
-    through the Google Play Console. These statistics come from Google, are about the App's technical behaviour, and
-    do not contain what you record in the App.</p>
+  <h2 id="crash">3. Crash and diagnostic reports</h2>
+  <p>To find and fix faults, the versions of the App we publish on Google Play use <strong>Firebase
+    Crashlytics</strong>, a service provided by Google LLC. It works for every user and there is no setting in the App
+    to turn it off. Crashlytics and the Firebase components it depends on (Firebase installations and Firebase
+    sessions) automatically send:</p>
+  <ul>
+    <li>crash details: when the App failed, the type of error, the technical error message and the place in the
+      App's code where it happened. For errors the App handles itself, the error message is left out;</li>
+    <li>device information, such as manufacturer and model, processor type, Android version, memory and disk space,
+      screen orientation, whether the device is rooted and the type of network connection;</li>
+    <li>App information, such as the App version, the package name and where the App was installed from;</li>
+    <li>session information: a random session ID and when the App was opened or brought to the foreground, used to work
+      out how many sessions end in a crash;</li>
+    <li>random identifiers created for your installation of the App: a Crashlytics installation ID and a Firebase
+      installation ID. They are not your advertising ID and are not linked to your name or an account, but they let
+      reports from the same installation be grouped together, so some laws treat them as personal data.</li>
+  </ul>
+  <p>As with any internet connection, Google's servers see your device's IP address when a report is sent. We do not use
+    it to locate or identify you.</p>
+  <p><strong>The App does not put your blood pressure, pulse or blood sugar readings, notes, tags or reminder times in
+    these reports.</strong> We use the reports only to find and fix faults and to improve the App's stability, never for
+    advertising. They are sent over encrypted connections (HTTPS). According to Google, Crashlytics keeps crash stack
+    traces and the identifiers attached to them for 90 days before it starts removing them.</p>
+  <p><strong>Who receives them.</strong> Google processes this data for us under the
+    <a href="https://firebase.google.com/terms/data-processing-terms">Firebase Data Processing and Security Terms</a>,
+    and may do so in any country where it or its sub-processors have facilities, including the United States. See
+    <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>. We do not sell these
+    reports or give them to anyone for their own use.</p>
+  <p><strong>Legal basis.</strong> Where the GDPR or UK GDPR applies, we rely on our legitimate interest in keeping a
+    health diary working reliably and in fixing faults (Article 6(1)(f)). You can object at any time by emailing us
+    (section 9). Uninstalling the App stops all further reports.</p>
+  <p><strong>No account, ads or purchases.</strong> The App contains no advertising and no analytics service. You do not
+    need an account and cannot create one. The App does not contain in-app purchases.</p>
+  <p><strong>Google Play statistics.</strong> If you have chosen in your Android settings to share usage and diagnostics
+    data with Google, Google may also give developers, including us, crash and performance statistics for their apps
+    through the Google Play Console. They do not contain what you record in the App.</p>
   <p>When you open this Privacy Policy or the Terms of Use from the App, they open in your web browser. The pages
     are hosted on GitHub Pages (GitHub, Inc.), which, as with any website, receives your device's IP address and
     basic browser details and may keep them in its server logs. These pages use no cookies, scripts or analytics of
@@ -92,7 +122,7 @@
 
   <h2 id="backup">4. Android backup to your own Google account</h2>
   <p>The App allows Android's built-in backup, so that you do not lose your diary when you change or reset your
-    phone. If backup is turned on for your device, Android copies the App's database and settings to the Google
+    phone. If backup is turned on for your device, Android copies the App's database, settings and small technical files to the Google
     account you use on the phone (Backup by Google One) and may move them directly to a new phone during setup. The
     backup is made by Android and stored by Google under the
     <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. It is linked to your Google account, not
@@ -127,6 +157,10 @@
         <tr><td>Run at startup (<code>RECEIVE_BOOT_COMPLETED</code>)</td>
           <td>Android clears scheduled reminders when the phone restarts. This lets the App set your reminders again
             after a restart, a change of time or time zone, or an app update. It does nothing else.</td></tr>
+        <tr><td>Internet and network state (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>; Android does not
+          ask you about these)</td>
+          <td>To send the crash and diagnostic reports described in section 3, and to know whether there is a connection
+            to send them with. Nothing else in the App uses the internet.</td></tr>
       </tbody>
     </table>
   </div>
@@ -144,8 +178,15 @@
     <li><strong>Files you exported:</strong> CSV files you shared stay wherever you sent them until you delete them
       there. The App's own temporary copy of your latest export is described in section 5.</li>
   </ul>
-  <p>Because we never receive your readings, we have nothing of yours to delete on our side, and nobody at Orbitar
-    Labs can restore data you deleted.</p>
+  <ul>
+    <li><strong>Crash and diagnostic reports:</strong> kept by Firebase Crashlytics for 90 days, after which Google
+      starts removing them. "Delete all data" in the App does not remove reports already sent. To ask us to delete them
+      sooner, email support@orbitarlabs.com with your device model, the App version and the approximate date and time
+      of the crash or of your last use, because the reports do not contain your name or email. We will delete what we
+      can identify and reply within 30 days.</li>
+  </ul>
+  <p>We never receive your readings, so we have none to delete, and nobody at Orbitar Labs can restore data you
+    deleted.</p>
 
   <h2>8. If you email us</h2>
   <p>If you write to us at support@orbitarlabs.com, we receive your email address, the name set in your email
@@ -162,8 +203,8 @@
     other US state laws, and India's Digital Personal Data Protection Act, 2023, also give you rights to access,
     correct, delete and port personal data that a company holds about you, to object to or restrict its processing,
     to withdraw consent, and to complain to a data protection authority. The only personal data we may hold about you
-    is an email you sent us. To exercise any of these rights, email support@orbitarlabs.com from the address you
-    used. We will reply within 30 days and will not treat you differently for asking.</p>
+    is an email you sent us and the crash and diagnostic reports described in section 3. To exercise any of these
+    rights, email support@orbitarlabs.com; for an earlier email, write from the address you used. We will reply within 30 days and will not treat you differently for asking.</p>
 
   <h2 id="medical">10. Not a medical device, and emergencies</h2>
   <p>Logleaf is a personal diary. It is not a medical device: it does not measure blood pressure, pulse or blood
